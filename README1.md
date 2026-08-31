@@ -122,16 +122,12 @@ Visit `http://localhost:5173`
 
 ---
 
-## 📸 Screenshots
-*(Add a few screenshots or a demo GIF here once your site is running — this
-is one of the first things recruiters look at.)*
 
----
 
 ## 👤 Author
 
-Built by **[Your Name]** as a full-stack development portfolio project.
-[LinkedIn](#) · [Portfolio](#)
+Built by **[Ganesh Nakkina]** as a full-stack project.
+
 
 ---
 
