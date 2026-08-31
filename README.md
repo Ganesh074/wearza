@@ -1,76 +1,136 @@
-# Wearza 👗 — Premium Fashion E-commerce Website
+# 👔 Wearza — Premium Men's Fashion E-commerce
 
-Full-stack MERN project (MongoDB, Express, React, Node) with a premium UI
-and real e-commerce features: auth, cart, checkout, orders, forgot/reset
-password, and an admin dashboard.
+A full-stack MERN e-commerce website for men's fashion — built as a hands-on
+learning project covering authentication, cart & checkout, order management,
+an admin dashboard, and a wishlist, wrapped in a premium black/gold UI.
 
-## 🚀 Setup
+![Tech](https://img.shields.io/badge/stack-MERN-black)
+![Status](https://img.shields.io/badge/status-in%20development-yellow)
 
-### 1. Backend
+---
+
+## ✨ Features
+
+- 🔐 **Authentication** — JWT-based register/login, with secure password hashing
+- 🔑 **Forgot / Reset Password** — real email-based flow (uses Ethereal test SMTP for dev)
+- 🛍️ **Product Catalog** — browse by section (Shirts, Blazers, Jackets, Trousers), search, and paginated results (10 per page)
+- ❤️ **Wishlist** — save products for later, from the product card or product page
+- 🛒 **Cart & Checkout** — add to cart, adjust quantity/size, free-shipping progress bar, place orders
+- 📦 **Order History** — logged-in users can view their past orders and status
+- 🛠️ **Admin Dashboard** — protected route for admins to add/edit/delete products through a UI (no API tools needed)
+- 📱 **Responsive UI** — mobile-friendly navbar with slide-in menu, sticky header, skeleton loaders
+
+---
+
+## 🧰 Tech Stack
+
+**Frontend:** React (Vite), React Router, Tailwind CSS, Axios, Lucide Icons
+**Backend:** Node.js, Express, MongoDB (Mongoose), JWT, bcrypt, Nodemailer
+**Dev tools:** Nodemon, Thunder Client / Postman (for API testing)
+
+---
+
+## 📁 Project Structure
+
+```
+Wearza/
+├── backend/
+│   ├── config/          # MongoDB connection
+│   ├── controllers/     # Route logic (products, users, orders)
+│   ├── middleware/      # JWT auth + admin guard
+│   ├── models/          # Mongoose schemas (Product, User, Order)
+│   ├── routes/          # Express routes
+│   ├── utils/           # Email sending (password reset)
+│   └── server.js
+│
+└── frontend/
+    └── src/
+        ├── components/  # Navbar, Footer, ProductCard, route guards
+        ├── context/     # Auth, Cart, Wishlist (global state)
+        ├── pages/        # Home, Product, Cart, Wishlist, Checkout, Admin, etc.
+        └── utils/api.js  # Axios instance
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [Node.js](https://nodejs.org) (LTS version)
+- A free [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) cluster
+
+### 1. Clone the repo
+```bash
+git clone https://github.com/<your-username>/wearza.git
+cd wearza
+```
+
+### 2. Backend setup
 ```bash
 cd backend
 npm install
-```
-- Copy `.env.example` → `.env` and fill in:
-  - `MONGO_URI` (from MongoDB Atlas)
-  - `JWT_SECRET` (any random text)
-  - `CLIENT_URL=http://localhost:5173`
-```bash
+cp .env.example .env   # then fill in the values below
 npm run dev
 ```
 
-### 2. Frontend
+**Backend `.env` variables:**
+| Variable | Description |
+|---|---|
+| `MONGO_URI` | Your MongoDB Atlas connection string |
+| `JWT_SECRET` | Any random secret string |
+| `PORT` | Defaults to `5000` |
+| `CLIENT_URL` | Your frontend URL, e.g. `http://localhost:5173` |
+
+### 3. Frontend setup
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Open the link shown (usually `http://localhost:5173`).
+Visit `http://localhost:5173`
+
+### 4. Make yourself an admin (to access the dashboard)
+1. Register a normal account on the site
+2. In MongoDB Atlas → Browse Collections → `users` → edit your user → set `isAdmin: true`
+3. Log out and log back in
 
 ---
 
-## 🆕 What's New in This Update
+## 🔑 API Overview
 
-### 1. Forgot / Reset Password
-- Go to Login → "Forgot password?"
-- Enter your email → backend generates a secure, time-limited reset token
-- Since this is a learning project (no real email account needed), it uses
-  **Ethereal** — a free fake inbox. The response includes a `previewUrl`
-  link shown right on the page — click it to "read" the reset email
-  and copy the reset link from there.
-- Reset link format: `/reset-password/:token` — expires in 30 minutes.
-- ⚠️ To send REAL emails later (e.g. via Gmail or SendGrid), you'd swap
-  the transporter config in `backend/utils/sendEmail.js`.
-
-### 2. Admin Dashboard (`/admin`)
-- Visible only to logged-in admins (protected by `AdminRoute`)
-- Table of all products with Edit ✏️ and Delete 🗑️ buttons
-- "Add Product" opens a form modal — no more Thunder Client needed!
-- Access it via the account dropdown (top-right, after logging in as admin)
-
-### 3. My Orders (`/my-orders`)
-- Logged-in users can see their full order history with status
-  (Processing / Shipped / Delivered / Cancelled)
-- Access it via the account dropdown
-
-### 4. Interactive Navbar
-- Sticky navbar that turns solid on scroll
-- Animated search bar
-- Account dropdown (My Orders / Admin Dashboard / Logout)
-- Mobile slide-in menu
+| Method | Endpoint | Description | Protected |
+|---|---|---|---|
+| POST | `/api/users/register` | Create account | No |
+| POST | `/api/users/login` | Login | No |
+| POST | `/api/users/forgot-password` | Send reset link | No |
+| PUT | `/api/users/reset-password/:token` | Reset password | No |
+| GET | `/api/products` | List products (supports `?category&keyword&page&limit`) | No |
+| POST | `/api/products` | Create product | Admin |
+| PUT | `/api/products/:id` | Update product | Admin |
+| DELETE | `/api/products/:id` | Delete product | Admin |
+| POST | `/api/orders` | Place an order | Yes |
+| GET | `/api/orders/myorders` | Get my order history | Yes |
 
 ---
 
-## 🧪 How to Become an Admin (for testing)
-1. Register a normal account
-2. In MongoDB Atlas → Browse Collections → `users` → edit your user →
-   set `isAdmin: true`
-3. Log out and log back in (so your login token refreshes with admin rights)
-4. You'll now see "Admin Dashboard" in your account dropdown
+## 🗺️ Roadmap
 
-## 🎯 Ideas for What's Next
-- Order status updates from the Admin Dashboard (mark Shipped/Delivered)
-- Real coupon/discount system
-- Product image gallery (multiple images per product)
-- Wishlist saved to your account (currently the heart icon is visual only)
-- Deploy live: backend → Render, frontend → Netlify/Vercel
+- [ ] Real coupon/discount system
+- [ ] Multiple images per product (gallery view)
+- [ ] Admin order status updates (mark Shipped/Delivered)
+- [ ] Deploy live (Render + Vercel/Netlify)
+
+---
+
+
+
+## 👤 Author
+
+Built by **[Ganesh Nakkina]** as a full-stack project.
+
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
