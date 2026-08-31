@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import api from "../utils/api.js";
 import ProductCard from "../components/ProductCard.jsx";
-import banner from "../assets/banner.png";
 
 const categories = ["Shirts", "Blazers", "Jackets", "Trousers"];
 
@@ -51,7 +50,7 @@ const HomePage = () => {
       {/* Hero */}
       <div className="relative rounded-card overflow-hidden mb-12 reveal">
         <img
-          src={banner}
+          src="https://res.cloudinary.com/ia4srry5/image/upload/v1788157336/Black_Modern_Grand_Opening_Store_Outdoor_Banne-10mb.jpg"
           alt="Wearza fashion banner"
           className="w-full h-[420px] object-cover"
         />

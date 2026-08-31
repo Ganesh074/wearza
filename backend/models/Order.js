@@ -20,6 +20,11 @@ const orderSchema = new mongoose.Schema(
       country: { type: String, required: true },
     },
     totalPrice: { type: Number, required: true, default: 0 },
+    paymentMethod: {
+      type: String,
+      enum: ["COD", "Card", "UPI"],
+      default: "COD",
+    },
     status: {
       type: String,
       enum: ["Processing", "Shipped", "Delivered", "Cancelled"],

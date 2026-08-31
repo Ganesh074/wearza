@@ -1,7 +1,7 @@
 import Order from "../models/Order.js";
 
 const addOrderItems = async (req, res) => {
-  const { orderItems, shippingAddress, totalPrice } = req.body;
+  const { orderItems, shippingAddress, totalPrice, paymentMethod, isPaid } = req.body;
 
   if (!orderItems || orderItems.length === 0) {
     return res.status(400).json({ message: "No order items" });
@@ -12,6 +12,9 @@ const addOrderItems = async (req, res) => {
     orderItems,
     shippingAddress,
     totalPrice,
+    paymentMethod: paymentMethod || "COD",
+    isPaid: !!isPaid,
+    paidAt: isPaid ? Date.now() : undefined,
   });
 
   const createdOrder = await order.save();

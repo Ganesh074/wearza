@@ -65,9 +65,14 @@ const MyOrdersPage = () => {
                   {new Date(order.createdAt).toLocaleDateString()}
                 </p>
               </div>
-              <span className={`text-xs font-accent uppercase tracking-wider ${statusColor[order.status] || "text-primary"}`}>
-                {order.status}
-              </span>
+              <div className="text-right">
+                <span className={`text-xs font-accent uppercase tracking-wider block ${statusColor[order.status] || "text-primary"}`}>
+                  {order.status}
+                </span>
+                <span className="text-[11px] text-primary/40">
+                  {order.paymentMethod || "COD"} · {order.isPaid ? "Paid" : "Payment Pending"}
+                </span>
+              </div>
             </div>
 
             <div className="space-y-1 mb-3">
