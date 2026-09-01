@@ -36,6 +36,16 @@ const HomePage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
+  useEffect(() => {
+    if (activeCategory) {
+      const section = document.getElementById("new-arrivals");
+      section?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [activeCategory]);
+
   const handleSearch = (e) => {
     e.preventDefault();
     setSearchParams(keyword ? { keyword } : {});

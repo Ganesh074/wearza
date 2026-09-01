@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Search, Heart, ShoppingBag, User, Menu, X, ChevronDown } from "lucide-react";
 import { useCart } from "../context/CartContext.jsx";
 import { useWishlist } from "../context/WishlistContext.jsx";
@@ -10,6 +10,7 @@ const Navbar = () => {
   const { wishlistItems } = useWishlist();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -42,9 +43,17 @@ const Navbar = () => {
     e.preventDefault();
     if (keyword.trim()) {
       navigate(`/?keyword=${encodeURIComponent(keyword)}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
       setSearchOpen(false);
       setKeyword("");
     }
+  };
+
+  const handleNavClick = (target) => {
+    setMobileOpen(false);
+    setAccountOpen(false);
+    navigate(target);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const navLinks = ["Home", "Shirts", "Blazers", "Jackets", "Trousers"];
@@ -62,15 +71,25 @@ const Navbar = () => {
 
         {/* Desktop nav links */}
         <div className="hidden md:flex items-center gap-8 font-accent text-sm text-primary/80">
-          {navLinks.map((link) => (
-            <Link
-              key={link}
-              to={link === "Home" ? "/" : `/?category=${link}`}
-              className="hover:text-gold transition-colors"
-            >
-              {link}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const target = link === "Home" ? "/" : `/?category=${link}`;
+            return (
+              <Link
+                key={link}
+                to={target}
+                onClick={() => {
+                  setMobileOpen(false);
+                  setAccountOpen(false);
+                  if (link === "Home") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }
+                }}
+                className="hover:text-gold transition-colors"
+              >
+                {link}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-5">
@@ -188,15 +207,24 @@ const Navbar = () => {
             <X size={22} className="text-primary" />
           </button>
           <div className="flex flex-col gap-5 font-accent text-primary">
-            {navLinks.map((link) => (
-              <Link
-                key={link}
-                to={link === "Home" ? "/" : `/?category=${link}`}
-                onClick={() => setMobileOpen(false)}
-              >
-                {link}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const target = link === "Home" ? "/" : `/?category=${link}`;
+              return (
+                <Link
+                  key={link}
+                  to={target}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setAccountOpen(false);
+                    if (link === "Home") {
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                >
+                  {link}
+                </Link>
+              );
+            })}
             <hr className="border-primary/10" />
             {user ? (
               <>
