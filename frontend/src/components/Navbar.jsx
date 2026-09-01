@@ -49,11 +49,23 @@ const Navbar = () => {
     }
   };
 
-  const handleNavClick = (target) => {
+  const handleNavClick = (link) => {
+    const target = link === "Home" ? "/" : `/?category=${link}`;
+    const isSamePage = location.pathname === "/" && location.search === (link === "Home" ? "" : `?category=${link}`);
+
     setMobileOpen(false);
     setAccountOpen(false);
+
+    if (isSamePage) {
+      const section = document.getElementById("new-arrivals");
+      section?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
     navigate(target);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (link === "Home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const navLinks = ["Home", "Shirts", "Blazers", "Jackets", "Trousers"];
@@ -73,18 +85,20 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-8 font-accent text-sm text-primary/80">
           {navLinks.map((link) => {
             const target = link === "Home" ? "/" : `/?category=${link}`;
+            const isActive =
+              link === "Home"
+                ? location.pathname === "/" && !location.search
+                : location.pathname === "/" && location.search === `?category=${link}`;
+
             return (
               <Link
                 key={link}
                 to={target}
-                onClick={() => {
-                  setMobileOpen(false);
-                  setAccountOpen(false);
-                  if (link === "Home") {
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link);
                 }}
-                className="hover:text-gold transition-colors"
+                className={`hover:text-gold transition-colors ${isActive ? "text-gold font-semibold" : ""}`}
               >
                 {link}
               </Link>
@@ -209,17 +223,20 @@ const Navbar = () => {
           <div className="flex flex-col gap-5 font-accent text-primary">
             {navLinks.map((link) => {
               const target = link === "Home" ? "/" : `/?category=${link}`;
+              const isActive =
+                link === "Home"
+                  ? location.pathname === "/" && !location.search
+                  : location.pathname === "/" && location.search === `?category=${link}`;
+
               return (
                 <Link
                   key={link}
                   to={target}
-                  onClick={() => {
-                    setMobileOpen(false);
-                    setAccountOpen(false);
-                    if (link === "Home") {
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(link);
                   }}
+                  className={isActive ? "text-gold font-semibold" : ""}
                 >
                   {link}
                 </Link>
